@@ -8,14 +8,14 @@ msgstr ""
 "Project-Id-Version: linuxmint\n"
 "Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
 "POT-Creation-Date: 2025-09-13 17:09+0100\n"
-"PO-Revision-Date: 2025-09-17 17:58+0000\n"
+"PO-Revision-Date: 2026-11-26 10:02+0000\n"
 "Last-Translator: Quentin PAGÈS <Unknown>\n"
 "Language-Team: Occitan (post 1500) <oc@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2026-11-24 12:01+0000\n"
-"X-Generator: Launchpad (build 012091084314157d19ae714f55ef4c582ff0feb5)\n"
+"X-Launchpad-Export-Date: 2026-12-14 12:49+0000\n"
+"X-Generator: Launchpad (build f0ec40ff678377d166ab3b4f3cbe1631738a6d91)\n"
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:32
 #, python-format
@@ -53,7 +53,7 @@ msgstr ""
 #, python-format
 msgid "Your version of Linux Mint is '%s'. Only %s can be upgraded to %s."
 msgstr ""
-"Vòstre version de Linux Mint es « %s ». Se pòt sonque metre a nivèl %s cap a "
+"Vòstra version de Linux Mint es « %s ». Se pòt sonque metre a nivèl %s cap a "
 "%s."
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:174
@@ -100,7 +100,7 @@ msgstr ""
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:204
 msgid "Press 'Fix' to perform a system snapshot."
-msgstr "Quichatz « Reparar » per crear un instantanèu sistèma"
+msgstr "Quichatz « Corregir » per crear un instantanèu sistèma"
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:220
 msgid "APT cache"
@@ -215,7 +215,7 @@ msgstr "%s pren pas en carga %s"
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:426
 msgid "The following problems were found:"
-msgstr "Los problèmas seguentas son estats trobats :"
+msgstr "Los problèmas seguents son estats trobats :"
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:468
 msgid "Held packages"
@@ -372,8 +372,7 @@ msgstr "Paquets aponduts"
 #, python-format
 msgid "Packages updated: %d, added: %d , kept: %d, deleted: %d"
 msgstr ""
-"Paquets meses a nivèl : %d, installats novèlament : %d, non meses a nivèl : "
-"%d, suprimits : %d"
+"Paquets meses a jorn : %d, aponduts : %d, gardatsl : %d, suprimits : %d"
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:701
 msgid "Upgrading will perform the following changes."
@@ -383,7 +382,8 @@ msgstr "La mesa a nivèl entraïnarà los cambiaments seguents."
 msgid ""
 "Note: Ideally, no packages should be kept. This might indicate an issue."
 msgstr ""
-"Nòta : lo fach que de paquets sián pas meses a nivèl pòt indicar un problèma."
+"Nòta : idealament, cap de paquet deuriá èsser gardat. Aquò pòt indicar un "
+"problèma."
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:713
 msgid ""
@@ -396,12 +396,12 @@ msgstr ""
 #: usr/lib/linuxmint/mintupgrade/checks.py:812
 #, python-format
 msgid "You need %s on '%s' but only have %s. You must free an additional %s."
-msgstr "Vos cal %s de « %s » mas avètz sonque %s. Devètz liberar %s."
+msgstr "Vos cal %s sus « %s » mas avètz sonque %s. Devètz liberar %s."
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:816
 #, python-format
 msgid "Download size: %s. Additional space needed: %s."
-msgstr "Talha del telecargament : %s. Espaci disc addicional necessari : %s"
+msgstr "Talha del telecargament : %s. Espaci disc addicional necessari : %s"
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:822
 msgid "Package download"
@@ -417,7 +417,7 @@ msgstr "Una error s’es producha pendent lo telecargament dels paquets."
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:841
 msgid "Session inhibition"
-msgstr "Verrolhatge de la session"
+msgstr "Inibicion de la session"
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:841
 msgid "Inhibiting session..."
@@ -425,7 +425,7 @@ msgstr "Verrolhatge de la session…"
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:850
 msgid "Upgrade preparation"
-msgstr "Preparacion a la mesa a nivèl"
+msgstr "Preparacion de la mesa a nivèl"
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:850
 msgid "Preparing the upgrade..."
@@ -448,8 +448,7 @@ msgstr "Una error es estada detectada pendent la mesa a nivèl."
 #, python-format
 msgid "%d packages still need to be updated (%d kept, %d deleted)"
 msgstr ""
-"%d paquets devon encara èsser meses a nivèl (%d non meses a nivèl, %d "
-"suprimits)"
+"%d paquets devon encara èsser meses a jorn (%d gardats, %d suprimits)"
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:927
 msgid "Final phase"
@@ -466,7 +465,7 @@ msgstr "%s a pas pogut èsser installat."
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:953
 msgid "mint-meta-codecs could not be installed."
-msgstr "se podiá pas installar mint-meta-codecs."
+msgstr "mint-meta-codecs a pas pogut èsser installat."
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:973
 #: usr/lib/linuxmint/mintupgrade/checks.py:992
@@ -488,7 +487,8 @@ msgstr ""
 #: usr/lib/linuxmint/mintupgrade/checks.py:1061
 msgid "A copy of the modified file was saved as /etc/fstab.upgraded"
 msgstr ""
-"Una còpia del fichièr modificat es estat enregistrat dins /etc/fstab.upgraded"
+"Una còpia del fichièr modificat es estada enregistrada dins "
+"/etc/fstab.upgraded"
 
 #: usr/lib/linuxmint/mintupgrade/mintupgrade.py:71
 #: usr/lib/linuxmint/mintupgrade/mintupgrade.py:292 generate_desktop_files:26
@@ -517,7 +517,7 @@ msgstr "Quitar"
 
 #: usr/lib/linuxmint/mintupgrade/mintupgrade.py:152
 msgid "Phase 1: Preparation"
-msgstr "Fasa 1 : preparacion"
+msgstr "Fasa 1 : preparacion"
 
 #: usr/lib/linuxmint/mintupgrade/mintupgrade.py:153
 msgid ""
@@ -529,7 +529,7 @@ msgstr ""
 
 #: usr/lib/linuxmint/mintupgrade/mintupgrade.py:165
 msgid "Phase 2: Simulation and download"
-msgstr "Fasa 2 : simulacion e telecargament"
+msgstr "Fasa 2 : simulacion e telecargament"
 
 #: usr/lib/linuxmint/mintupgrade/mintupgrade.py:166
 msgid "Your package repositories will now point towards the new release."
@@ -543,7 +543,7 @@ msgstr ""
 
 #: usr/lib/linuxmint/mintupgrade/mintupgrade.py:172
 msgid "Phase 3: Upgrade"
-msgstr "Fasa 3 : mesa a nivèl"
+msgstr "Fasa 3 : mesa a nivèl"
 
 #: usr/lib/linuxmint/mintupgrade/mintupgrade.py:173
 msgid "The packages will now be upgraded."
@@ -558,11 +558,11 @@ msgstr ""
 
 #: usr/share/linuxmint/mintupgrade/mintupgrade.ui.h:4
 msgid "Let's go!"
-msgstr "Es partit !"
+msgstr "Es partit !"
 
 #: usr/share/linuxmint/mintupgrade/mintupgrade.ui.h:5
 msgid "OK"
-msgstr "D’acordi"
+msgstr "D’acòrdi"
 
 #: usr/share/linuxmint/mintupgrade/mintupgrade.ui.h:6
 msgid "Fix"

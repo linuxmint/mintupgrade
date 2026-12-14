@@ -8,14 +8,14 @@ msgstr ""
 "Project-Id-Version: linuxmint\n"
 "Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
 "POT-Creation-Date: 2025-09-13 17:09+0100\n"
-"PO-Revision-Date: 2025-10-09 16:24+0000\n"
+"PO-Revision-Date: 2026-12-12 05:44+0000\n"
 "Last-Translator: Jonel A. Agutaya <Unknown>\n"
 "Language-Team: Filipino <fil@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Launchpad-Export-Date: 2026-11-24 12:01+0000\n"
-"X-Generator: Launchpad (build 012091084314157d19ae714f55ef4c582ff0feb5)\n"
+"X-Launchpad-Export-Date: 2026-12-14 12:49+0000\n"
+"X-Generator: Launchpad (build f0ec40ff678377d166ab3b4f3cbe1631738a6d91)\n"
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:32
 #, python-format
@@ -437,25 +437,25 @@ msgstr "Panghuling yugto"
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:927
 msgid "Finalizing the upgrade..."
-msgstr ""
+msgstr "Tinatapos ang upgrade..."
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:946
 #, python-format
 msgid "%s could not be installed."
-msgstr ""
+msgstr "%s ay hindi ma-install."
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:953
 msgid "mint-meta-codecs could not be installed."
-msgstr ""
+msgstr "mint-meta-codecs ay hindi ma-install."
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:973
 #: usr/lib/linuxmint/mintupgrade/checks.py:992
 msgid "The following packages could not be installed:"
-msgstr ""
+msgstr "Ang sumusunod na packages ay hindi ma-mainstall:"
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:1059
 msgid "/etc/fstab was modified during the upgrade."
-msgstr ""
+msgstr "Ang /etc/fstab ay nabago noong nag-upgrade."
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:1060
 msgid ""
@@ -465,7 +465,7 @@ msgstr ""
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:1061
 msgid "A copy of the modified file was saved as /etc/fstab.upgraded"
-msgstr ""
+msgstr "Ang kopya ng binagong file ay iniligpit sa /etc/fstab.upgraded"
 
 #: usr/lib/linuxmint/mintupgrade/mintupgrade.py:71
 #: usr/lib/linuxmint/mintupgrade/mintupgrade.py:292 generate_desktop_files:26
@@ -481,20 +481,20 @@ msgstr ""
 
 #: usr/lib/linuxmint/mintupgrade/mintupgrade.py:98
 msgid "Preferences"
-msgstr ""
+msgstr "Kagustuhan"
 
 #: usr/lib/linuxmint/mintupgrade/mintupgrade.py:103
 #: usr/lib/linuxmint/mintupgrade/mintupgrade.py:291
 msgid "About"
-msgstr ""
+msgstr "Patungkol"
 
 #: usr/lib/linuxmint/mintupgrade/mintupgrade.py:108
 msgid "Quit"
-msgstr ""
+msgstr "Huminto"
 
 #: usr/lib/linuxmint/mintupgrade/mintupgrade.py:152
 msgid "Phase 1: Preparation"
-msgstr ""
+msgstr "Unang yugto: Paghahanda"
 
 #: usr/lib/linuxmint/mintupgrade/mintupgrade.py:153
 msgid ""
@@ -504,7 +504,7 @@ msgstr ""
 
 #: usr/lib/linuxmint/mintupgrade/mintupgrade.py:165
 msgid "Phase 2: Simulation and download"
-msgstr ""
+msgstr "Ikalawang yugto: Simulasyon at download"
 
 #: usr/lib/linuxmint/mintupgrade/mintupgrade.py:166
 msgid "Your package repositories will now point towards the new release."
@@ -516,7 +516,7 @@ msgstr ""
 
 #: usr/lib/linuxmint/mintupgrade/mintupgrade.py:172
 msgid "Phase 3: Upgrade"
-msgstr ""
+msgstr "Ikatlong yugto: Pag-upgrade"
 
 #: usr/lib/linuxmint/mintupgrade/mintupgrade.py:173
 msgid "The packages will now be upgraded."
@@ -529,7 +529,7 @@ msgstr ""
 
 #: usr/share/linuxmint/mintupgrade/mintupgrade.ui.h:4
 msgid "Let's go!"
-msgstr ""
+msgstr "Tara na!"
 
 #: usr/share/linuxmint/mintupgrade/mintupgrade.ui.h:5
 msgid "OK"
@@ -537,11 +537,11 @@ msgstr ""
 
 #: usr/share/linuxmint/mintupgrade/mintupgrade.ui.h:6
 msgid "Fix"
-msgstr ""
+msgstr "Kumpuni"
 
 #: usr/share/linuxmint/mintupgrade/mintupgrade.ui.h:7
 msgid "Check again"
-msgstr ""
+msgstr "Suriing muli"
 
 #: usr/share/linuxmint/mintupgrade/mintupgrade.ui.h:8
 msgid "The following error occurred:"
@@ -575,4 +575,4 @@ msgstr ""
 
 #: usr/share/linuxmint/mintupgrade/mintupgrade.ui.h:15
 msgid "Requirements"
-msgstr ""
+msgstr "Rekisito"
