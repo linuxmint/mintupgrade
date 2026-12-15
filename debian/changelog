@@ -1,3 +1,33 @@
+mintupgrade (2026.12.15) adrien; urgency=medium
+
+  * l10n: Update translations
+  * Support removing packages per edition
+  * constants: Document when each setting is used
+  * constants: Update info for Mint 27
+  * constants: Update common and Cinnamon packages
+  * constants: Update MATE and Xfce packages
+  * Don't restore an outdated /etc/fstab
+  * Don't run the upgrade again once it's done
+  * Don't lose the end of the log
+  * Don't stop on configuration file prompts
+  * LMDE: Don't reuse an old list of locales
+  * Don't add the desktop's packages twice on retry
+  * Don't show the same information twice
+  * timeshift: Don't ask to press Fix when Timeshift is missing
+  * Center the window
+  * Set the program name
+  * Switch to XSI
+  * Clean up desktop file
+  * Remove the empty stylesheet
+  * Clean up code
+  * Add support for PACKAGES_UPGRADED_FIRST
+  * upgrade: Don't run apt upgrade before dist-upgrade
+  * Remove obsolete steps
+  * Don't show errors for packages which are already removed
+  * Don't ask to downgrade packages which are going to be removed
+
+ -- Clement Lefebvre <root@linuxmint.com>  Tue, 15 Dec 2026 21:10:36 +0000
+
 mintupgrade (2026.11.16) adrien; urgency=medium
 
   * Don't refuse sources in DEB822 format
