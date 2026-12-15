@@ -16,6 +16,11 @@ color_array = [
     b'\033[4m'
 ]
 
+def strip_colors(data):
+    for color in color_array:
+        data = data.replace(color, b"")
+    return data
+
 # Makes sure stderr and stdout stay in order
 os.environ["PYTHONUNBUFFERED"] = "1"
 
@@ -44,17 +49,13 @@ with subprocess.Popen("/usr/lib/linuxmint/mintupgrade/mintupgrade.py", stderr=su
             # Look for a newline before writing.
             buffer += b
 
-            try:
-                newline = buffer.find(b"\n")
-            except:
+            newline = buffer.rfind(b"\n")
+            if newline < 0:
                 continue
 
-            to_write = buffer[:newline + 1]
+            f.write(strip_colors(buffer[:newline + 1]))
             buffer = buffer[newline + 1:]
 
-            for color in color_array:
-                to_write = to_write.replace(color, b"")
-
-            f.write(to_write)
+        f.write(strip_colors(buffer))
 
 sys.exit(0)
