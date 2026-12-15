@@ -12,13 +12,11 @@ gettext.install(DOMAIN, PATH)
 
 prefix = "[Desktop Entry]\n"
 
-suffix = """Exec=bash -c 'sudo mintupgrade;$SHELL'
+suffix = """Exec=bash -c "sudo mintupgrade;\\\\$SHELL"
 Icon=mintupgrade
 Terminal=true
 Type=Application
-Encoding=UTF-8
 Categories=GTK;GNOME;Utility;X-GNOME-Utilities;
-Keywords=project;keywords;
 StartupNotify=false
 NoDisplay=true
 """
