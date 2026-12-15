@@ -682,7 +682,20 @@ class SimulateUpgradeCheck(Check):
             return
 
         cache = apt.Cache()
-        cache.upgrade(True)
+        try:
+            cache.upgrade(True)
+        except SystemError:
+            self.result = RESULT_ERROR
+            self.info.append(_("The simulation was not successful."))
+            table_list = TableList([""])
+            table_list.show_column_names = False
+            output = subprocess.getoutput("%s --simulate dist-upgrade" % APT_GET)
+            for line in output.split("\n"):
+                if line.startswith(" ") or line.startswith("E:"):
+                    table_list.values.append([line.rstrip()])
+            self.info.append(table_list)
+            self.info.append(_("Use apt-get in a terminal to troubleshoot and solve the issue."))
+            return
         changes = cache.get_changes()
         incorrect_removals = []
         kept_packages = []
