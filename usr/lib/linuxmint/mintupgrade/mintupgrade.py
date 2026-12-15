@@ -75,12 +75,6 @@ class MainWindow():
         self.stack = self.builder.get_object("stack")
         self.builder.get_object("headerbar").set_subtitle(DESTINATION)
 
-        # CSS
-        provider = Gtk.CssProvider()
-        provider.load_from_path("/usr/share/linuxmint/mintupgrade/mintupgrade.css")
-        screen = Gdk.Display.get_default_screen(Gdk.Display.get_default())
-        Gtk.StyleContext.add_provider_for_screen(screen, provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
-
         self.builder.get_object("label_welcome").set_text(_("Upgrade to %s") % DESTINATION)
 
         # Widget signals
