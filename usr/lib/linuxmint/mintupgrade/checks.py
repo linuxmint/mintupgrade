@@ -211,7 +211,6 @@ class TimeshiftCheck(Check):
         if self.get_setting("check-timeshift"):
             self.result = RESULT_WARNING
             self.message = _("If the upgrade isn't successful, a system snapshot will allow you to go back in time and revert all the changes.")
-            self.info.append(_("Press 'Fix' to perform a system snapshot."))
 
             if os.path.exists("/usr/bin/timeshift"):
                 today = datetime.datetime.today().strftime('%Y-%m-%d')
@@ -219,6 +218,7 @@ class TimeshiftCheck(Check):
                     self.result = RESULT_SUCCESS
                 else:
                     self.fix = self.run_timeshift
+                    self.info.append(_("Press 'Fix' to perform a system snapshot."))
 
     def run_timeshift(self):
         subprocess.getoutput("timeshift-gtk")
