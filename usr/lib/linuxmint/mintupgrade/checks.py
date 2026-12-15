@@ -183,16 +183,16 @@ class VersionCheck(Check):
                     if "CODENAME=" in line:
                         codename = line.split('=')[1].replace('"', '').split()[0]
 
-            # Check codename
-            if codename != ORIGIN_CODENAME and codename != DESTINATION_CODENAME:
-                self.result = RESULT_ERROR
-                self.message = _("Your version of Linux Mint is '%s'. Only %s can be upgraded to %s.") % (codename.capitalize(), ORIGIN, DESTINATION)
-                return
-
             if codename == DESTINATION_CODENAME and os.path.exists(UPGRADE_DONE):
                 self.result = RESULT_ERROR
                 self.message = _("The upgrade was successful.")
                 self.allow_recheck = False
+                return
+
+            # Check codename
+            if codename != ORIGIN_CODENAME and not (codename == DESTINATION_CODENAME and os.path.exists(UPGRADE_STARTED)):
+                self.result = RESULT_ERROR
+                self.message = _("Your version of Linux Mint is '%s'. Only %s can be upgraded to %s.") % (codename.capitalize(), ORIGIN, DESTINATION)
                 return
 
             # Check edition
@@ -620,6 +620,8 @@ class UpdateReposCheck(Check):
         super().__init__(_("Package repositories"), _("Pointing to the new release..."), callback)
 
     def do_run(self):
+        Path("/var/lib/linuxmint").mkdir(parents=True, exist_ok=True)
+        Path(UPGRADE_STARTED).touch()
         apt_pkg.init_config()
         self.sources = aptsources.sourceslist.SourcesList(withMatcher=False, deb822=True)
         for source in self.sources:
