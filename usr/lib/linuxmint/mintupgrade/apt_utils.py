@@ -6,7 +6,7 @@ import subprocess
 
 from constants import *
 
-APT_GET = 'DEBIAN_FRONTEND=noninteractive DEBIAN_PRIORITY=critical apt-get'
+APT_GET = 'DEBIAN_FRONTEND=noninteractive DEBIAN_PRIORITY=critical apt-get -o APT::Get::Always-Include-Phased-Updates=true'
 APT_QUIET = '-fyq -o Dpkg::Options::="--force-confold" -o Dpkg::Options::="--force-overwrite"'
 
 # Returns a tuple containing two lists

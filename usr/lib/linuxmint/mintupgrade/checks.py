@@ -20,6 +20,8 @@ import aptkit.simpleclient
 
 import pycurl
 
+apt_pkg.config.set("APT::Get::Always-Include-Phased-Updates", "true")
+
 # i18n
 APP = 'mintupgrade'
 LOCALE_DIR = "/usr/share/locale"
