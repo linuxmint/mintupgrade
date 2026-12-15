@@ -589,7 +589,7 @@ class APTRemoveOrphansCheck(Check):
             print_output("Migrating t64 orphans")
             for name in orphan_t64_names:
                 # The return code indicates a failure if some packages were not found, so ignore it.
-                run_command('%s install --yes %s' % (APT_GET, name))
+                run_command('%s install %s %s' % (APT_GET, APT_QUIET, name))
 
 # Switch to the target repositories
 class UpdateReposCheck(Check):
@@ -904,8 +904,8 @@ class DistUpgradeCheck(Check):
             return
 
         fallback_commands = []
-        fallback_commands.append("dpkg --configure -a")
-        fallback_commands.append("%s install -fyq" % APT_GET)
+        fallback_commands.append("dpkg --force-confold --configure -a")
+        fallback_commands.append("%s install %s" % (APT_GET, APT_QUIET))
         # Upgrade
         if not self.try_command(5, '%s upgrade %s' % (APT_GET, APT_QUIET), fallback_commands):
             self.result = RESULT_ERROR
@@ -957,14 +957,14 @@ class PostUpgradeCheck(Check):
 
         # Install meta-package
         print_output("Re-installing the meta-package")
-        if not run_command('%s install --yes --no-install-recommends %s' % (APT_GET, mint_meta)):
+        if not run_command('%s install %s --no-install-recommends %s' % (APT_GET, APT_QUIET, mint_meta)):
             self.result = RESULT_ERROR
             self.message = _("%s could not be installed.") % mint_meta
             return
 
         # Install codecs
         print_output("Re-installing the multimedia codecs")
-        if not run_command('%s install --yes --no-install-recommends mint-meta-codecs' % APT_GET):
+        if not run_command('%s install %s --no-install-recommends mint-meta-codecs' % (APT_GET, APT_QUIET)):
             self.result = RESULT_ERROR
             self.message = _("mint-meta-codecs could not be installed.")
             return
@@ -986,7 +986,7 @@ class PostUpgradeCheck(Check):
             print_output("Installing new packages for Xfce as well")
             additions += PACKAGES_ADDITIONS_XFCE
         if len(additions) > 0:
-            if not run_command('%s install --yes --no-install-recommends %s' % (APT_GET, " ".join(additions))):
+            if not run_command('%s install %s --no-install-recommends %s' % (APT_GET, APT_QUIET, " ".join(additions))):
                 self.result = RESULT_ERROR
                 self.message = _("The following packages could not be installed:")
                 table_list = TableList([""])
@@ -1005,7 +1005,7 @@ class PostUpgradeCheck(Check):
         # Install kernel meta
         print_output("Installing kernel meta")
         if len(KERNEL_META) > 0:
-            if not run_command('%s install --yes --no-install-recommends %s' % (APT_GET, " ".join(KERNEL_META))):
+            if not run_command('%s install %s --no-install-recommends %s' % (APT_GET, APT_QUIET, " ".join(KERNEL_META))):
                 self.result = RESULT_ERROR
                 self.message = _("The following packages could not be installed:")
                 table_list = TableList([""])
