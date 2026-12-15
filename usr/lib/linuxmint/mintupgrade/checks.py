@@ -1084,6 +1084,7 @@ class PostUpgradeCheck(Check):
                     else:
                         cmd = f"localedef -i {locale} {locale}"
                         run_command(cmd)
+            os.unlink(BACKUP_LOCALEDEF)
 
         # Restore /etc/fstab if it was changed
         if not filecmp.cmp('/etc/fstab', BACKUP_FSTAB):
