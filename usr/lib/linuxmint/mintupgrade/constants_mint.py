@@ -70,6 +70,13 @@ IMPORTANT_PACKAGES = [
 # Right before the dist-upgrade, remove (not purge) these.
 PACKAGES_PRE_REMOVALS = []
 
+# Then, upgrade these before all the other packages.
+PACKAGES_UPGRADED_FIRST = [
+    "systemd",
+    "mintupdate",
+    "aptkit",
+]
+
 # After the dist-upgrade, installed packages which are no longer in any
 # repository, and weren't orphans before the upgrade, are purged. Except,
 # packages in this list are kept. Kernels are always kept.
