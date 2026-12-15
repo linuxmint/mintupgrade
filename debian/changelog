@@ -1,3 +1,16 @@
+mintupgrade (2026.12.16) adrien; urgency=medium
+
+  * Don't crash on non-UTF-8 characters in /proc/mounts
+  * Include phased updates during the upgrade
+  * Don't report repositories as not supporting the new release when they don't send Last-Modified
+  * Don't offer to upgrade a system which already runs the new release
+  * Don't check the power source on desktops, servers and VMs
+  * Show the dependency problems instead of a traceback when the simulation fails
+  * Ask for enough disk space for the new kernel and initramfs
+  * Refuse to upgrade to Mint 27 without the unified cgroup v2 hierarchy
+
+ -- Clement Lefebvre <root@linuxmint.com>  Tue, 15 Dec 2026 22:19:17 +0000
+
 mintupgrade (2026.12.15) adrien; urgency=medium
 
   * l10n: Update translations
