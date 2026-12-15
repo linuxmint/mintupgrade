@@ -102,9 +102,17 @@ PACKAGES_ADDITIONS_CINNAMON = [
     "velocitty"
 ]
 
-PACKAGES_ADDITIONS_MATE = []
+PACKAGES_ADDITIONS_MATE = [
+    "mate-calc",
+    "superlight"
+]
 
-PACKAGES_ADDITIONS_XFCE = []
+PACKAGES_ADDITIONS_XFCE = [
+    "labwc",
+    "mate-polkit",
+    "unfold",
+    "xfce-polkit"
+]
 
 # After the additions: kernel meta-packages to install, so the system
 # follows the kernel series of DESTINATION. Installed without recommends.
@@ -137,7 +145,16 @@ PACKAGES_REMOVALS_CINNAMON = [
     "yelp"
 ]
 
-PACKAGES_REMOVALS_MATE = []
+PACKAGES_REMOVALS_MATE = [
+    "gnome-calculator",
+    "gnome-system-tools",
+    "mate-system-monitor"
+]
 
-PACKAGES_REMOVALS_XFCE = []
+PACKAGES_REMOVALS_XFCE = [
+    "baobab",
+    "file-roller",
+    "mugshot",
+    "yelp"
+]
 
