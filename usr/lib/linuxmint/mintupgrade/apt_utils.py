@@ -103,16 +103,6 @@ def apt_points_to_destination():
         return False
 
 if __name__ == "__main__":
-    # orphans, foreign = get_foreign_packages()
-    # if len(orphans) > 0:
-    #     print("Orphan packages:")
-    #     for pkg in orphans:
-    #         print("  ", pkg)
-    # if len(foreign) > 0:
-    #     print ("Foreign packages:")
-    #     for pkg in foreign:
-    #         print("  ", pkg)
-
     held = get_held_packages()
     if len(held) > 0:
         print("Held packages:")

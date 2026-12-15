@@ -56,8 +56,6 @@ def run_command(command):
         print_error("Error - Return code: %s" % e.returncode)
         return False
     return True
-    # ret = os.system(command)
-    # return ret
 
 def print_error(string):
     print_output(string, bcolors.RED)
