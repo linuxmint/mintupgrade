@@ -28,6 +28,18 @@ if os.getuid() != 0:
     print("mintupgrade needs to be run as root.")
     sys.exit(1)
 
+if not os.path.exists("/usr/share/doc/debian-system-adjustments/copyright"):
+    cgroup2 = False
+    with open("/proc/mounts", errors="replace") as mounts:
+        for line in mounts:
+            fields = line.split()
+            if fields[1] == "/sys/fs/cgroup" and fields[2] == "cgroup2":
+                cgroup2 = True
+    if not cgroup2:
+        print("This computer doesn't use the unified cgroup v2 hierarchy, which the new release requires.")
+        print("Remove 'systemd.unified_cgroup_hierarchy=0' from the kernel parameters, reboot and try again.")
+        sys.exit(1)
+
 logfile = "mintupgrade-%s.log" % datetime.datetime.now().strftime("%Y-%m-%dT%H%M%S")
 
 os.system("touch %s" % logfile)
