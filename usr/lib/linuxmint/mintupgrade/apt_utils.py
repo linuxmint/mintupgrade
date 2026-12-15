@@ -69,6 +69,10 @@ def get_foreign_packages(find_orphans=True, find_downgradable_packages=True):
 
     return (orphan_packages, orphan_t64_names, downgradable_packages)
 
+def is_known_by_dpkg(name):
+    status = subprocess.getoutput("dpkg-query -W -f='${db:Status-Status}' %s 2>/dev/null" % name)
+    return status not in ["", "not-installed"]
+
 # Returns a list of held packages
 def get_held_packages():
     held_packages = []

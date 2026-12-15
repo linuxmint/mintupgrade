@@ -580,8 +580,8 @@ class APTRemoveOrphansCheck(Check):
             # Remove newly orphaned packages
             print_output("Removing newly orphaned packages")
             for removal in orphan_pkgs:
-                # The return code indicates a failure if some packages were not found, so ignore it.
-                run_command('%s purge --yes %s' % (APT_GET, removal))
+                if is_known_by_dpkg(removal):
+                    run_command('%s purge --yes %s' % (APT_GET, removal))
 
         if len(orphan_t64_names) > 0:
             # Upgrade t64 orphans to t64 versions
@@ -872,8 +872,8 @@ class PreUpgradeCheck(Check):
 
         print_output("Removing blacklisted packages")
         for removal in PACKAGES_PRE_REMOVALS:
-            # The return code indicates a failure if some packages were not found, so ignore it.
-            run_command('%s remove --yes %s' % (APT_GET, removal))
+            if is_known_by_dpkg(removal):
+                run_command('%s remove --yes %s' % (APT_GET, removal))
 
         # Disable mintsystem during the upgrade
         os.system("crudini --set /etc/linuxmint/mintSystem.conf global enabled False")
@@ -1022,8 +1022,8 @@ class PostUpgradeCheck(Check):
             print_output("Removing obsolete packages for Xfce as well")
             removals += PACKAGES_REMOVALS_XFCE
         for removal in removals:
-            # The return code indicates a failure if some packages were not found, so ignore it.
-            run_command('%s purge --yes %s' % (APT_GET, removal))
+            if is_known_by_dpkg(removal):
+                run_command('%s purge --yes %s' % (APT_GET, removal))
 
         # Autoremove packages
         print_output("Running autoremove to remove unused packages")
