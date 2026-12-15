@@ -82,12 +82,11 @@ class Check():
 
     def clean(self):
         # clean check state
-        if self.result != RESULT_INFO:
-            self.result = RESULT_SUCCESS
-            self.message = ""
-            self.finished = False
-            self.fix = None
-            self.info = []
+        self.result = RESULT_SUCCESS
+        self.message = ""
+        self.finished = False
+        self.fix = None
+        self.info = []
 
     @async_function
     def run(self):
@@ -127,12 +126,14 @@ class Check():
 # Info just shows an info page
 class ShowInfoCheck(Check):
 
-    def __init__(self, title, callback=None):
+    def __init__(self, title, text, callback=None):
         super().__init__(title, "", callback)
-        self.result = RESULT_INFO
+        self.text = text
         self.allow_recheck = False
 
     def do_run(self):
+        self.result = RESULT_INFO
+        self.message = self.text
         print("=================")
         print("APT Repositories:")
         print("=================")
