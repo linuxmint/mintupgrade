@@ -831,15 +831,24 @@ class SimulateUpgradeCheck(Check):
                 mnt_map[fs_id] = d
                 fs_free[d] = FreeSpace(free)
 
+        kernel_size = 16 * 1024 * 1024
+        initrd_size = 175 * 1024 * 1024
+        kernel_path = "/boot/vmlinuz-%s" % platform.release()
+        initrd_path = "/boot/initrd.img-%s" % platform.release()
+        if os.path.exists(kernel_path):
+            kernel_size = os.path.getsize(kernel_path)
+        if os.path.exists(initrd_path):
+            initrd_size = os.path.getsize(initrd_path)
+
         # sum up space requirements
         for (dir, size) in [
             (archivedir, download_size),
             ("/usr", additional_space_needed),
             # plus 50M safety buffer in /usr
             ("/usr", 50 * 1024 * 1024), # buffer
-            ("/boot", 50 * 1024 * 1024), # buffer - should we calculate real kernel/initramfs space required?
+            ("/boot", kernel_size + 2 * initrd_size),
             ("/tmp", 5 * 1024 * 1024),   # /tmp for dkms LP: #427035
-            ("/", 10 * 1024 * 1024),     # more buffer /
+            ("/", 500 * 1024 * 1024),
         ]:
             # we are ensuring we have more than enough free space not less
             if size < 0:
