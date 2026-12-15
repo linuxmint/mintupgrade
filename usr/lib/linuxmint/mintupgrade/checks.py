@@ -963,20 +963,22 @@ class PostUpgradeCheck(Check):
             self.message = _("mint-meta-codecs could not be installed.")
             return
 
+        desktop = None
+        if os.getenv("XDG_CURRENT_DESKTOP") != None:
+            desktop = os.getenv("XDG_CURRENT_DESKTOP").upper().replace("X-", "")
+
         # Install new packages
         print_output("Installing new packages")
         additions = PACKAGES_ADDITIONS
-        if os.getenv("XDG_CURRENT_DESKTOP") != None:
-            desktop = os.getenv("XDG_CURRENT_DESKTOP").upper().replace("X-", "")
-            if desktop == "CINNAMON":
-                print_output("Installing new packages for Cinnamon as well")
-                additions += PACKAGES_ADDITIONS_CINNAMON
-            elif desktop == "MATE":
-                print_output("Installing new packages for MATE as well")
-                additions += PACKAGES_ADDITIONS_MATE
-            elif desktop == "XFCE":
-                print_output("Installing new packages for Xfce as well")
-                additions += PACKAGES_ADDITIONS_XFCE
+        if desktop == "CINNAMON":
+            print_output("Installing new packages for Cinnamon as well")
+            additions += PACKAGES_ADDITIONS_CINNAMON
+        elif desktop == "MATE":
+            print_output("Installing new packages for MATE as well")
+            additions += PACKAGES_ADDITIONS_MATE
+        elif desktop == "XFCE":
+            print_output("Installing new packages for Xfce as well")
+            additions += PACKAGES_ADDITIONS_XFCE
         if len(additions) > 0:
             if not run_command('%s install --yes --no-install-recommends %s' % (APT_GET, " ".join(additions))):
                 self.result = RESULT_ERROR
@@ -1015,7 +1017,17 @@ class PostUpgradeCheck(Check):
 
         # Remove packages
         print_output("Removing obsolete packages")
-        for removal in PACKAGES_REMOVALS:
+        removals = list(PACKAGES_REMOVALS)
+        if desktop == "CINNAMON":
+            print_output("Removing obsolete packages for Cinnamon as well")
+            removals += PACKAGES_REMOVALS_CINNAMON
+        elif desktop == "MATE":
+            print_output("Removing obsolete packages for MATE as well")
+            removals += PACKAGES_REMOVALS_MATE
+        elif desktop == "XFCE":
+            print_output("Removing obsolete packages for Xfce as well")
+            removals += PACKAGES_REMOVALS_XFCE
+        for removal in removals:
             # The return code indicates a failure if some packages were not found, so ignore it.
             run_command('%s purge --yes %s' % (APT_GET, removal))
 

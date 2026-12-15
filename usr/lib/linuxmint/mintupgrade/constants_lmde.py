@@ -76,6 +76,12 @@ PACKAGES_REMOVALS = [
     "synaptic",
 ]
 
+PACKAGES_REMOVALS_CINNAMON = []
+
+PACKAGES_REMOVALS_MATE = []
+
+PACKAGES_REMOVALS_XFCE = []
+
 IMPORTANT_PACKAGES = [
     "mint-meta-cinnamon",
     "mint-meta-mate",
