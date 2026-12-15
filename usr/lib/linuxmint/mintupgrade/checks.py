@@ -767,7 +767,7 @@ class SimulateUpgradeCheck(Check):
         mounted = []
         mnt_map = {}
         fs_free = {}
-        with open("/proc/mounts") as mounts:
+        with open("/proc/mounts", errors="replace") as mounts:
             for line in mounts:
                 try:
                     (what, where, fs, options, a, b) = line.split()
