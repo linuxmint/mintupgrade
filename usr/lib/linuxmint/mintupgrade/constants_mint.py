@@ -49,7 +49,6 @@ IMPORTANT_PACKAGES = [
     "cinnamon-control-center",
     "cinnamon-session",
     "cinnamon-settings-daemon",
-    "cinnamon-screensaver",
     "cjs",
     "nemo",
     "xfwm4",
@@ -58,7 +57,6 @@ IMPORTANT_PACKAGES = [
     "caja",
     "mate-settings-daemon",
     "xfce4-xapp-status-plugin",
-    "gnome-calendar",
     "onboard",
     "lightdm",
     "slick-greeter",
@@ -80,25 +78,28 @@ NEW_ORPHANS_TO_KEEP = []
 # After dist-upgrade and installing the meta.
 # Install these packages.
 PACKAGES_ADDITIONS = [
-    "celluloid",
-    "fonts-noto-core",
-    "gnome-online-accounts-gtk",
-    "hplip",
-    "hypnotix",
-    "pipewire-alsa",
-    "pipewire-audio",
-    "pipewire-pulse",
-    "simple-scan",
-    "systemd-timesyncd",
-    "wireplumber",
-    "xapp-jxl-thumbnailer",
-    "xcvt",
-    "yt-dlp",
-    "zstd"
+    "breeze-icon-theme",
+    "clockenstein-calendar",
+    "clockenstein-clocks",
+    "clockenstein-notification-agent",
+    "fastfetch",
+    "fonts-liberation-sans-narrow",
+    "heif-thumbnailer",
+    "iw",
+    "libheif-plugin-aomenc",
+    "qt6-gtk-platformtheme",
+    "sysstat",
+    "thin-provisioning-tools",
+    "tree",
+    "xenity",
+    "xepub"
 ]
 
 PACKAGES_ADDITIONS_CINNAMON = [
-    "nemo-preview"
+    "libdecor-0-plugin-1-gtk",
+    "superlight",
+    "unfold",
+    "velocitty"
 ]
 
 PACKAGES_ADDITIONS_MATE = []
@@ -113,22 +114,28 @@ KERNEL_META = ["linux-generic"]
 
 # Remove and purge these packages (if they exist).
 PACKAGES_REMOVALS = [
-    "gnome-font-viewer",
-    "gnome-logs",
-    "gstreamer1.0-pulseaudio",
-    "ntp",
-    "ntpdate",
-    "postfix",
-    "pulseaudio",
-    "pulseaudio-module-bluetooth",
-    "qt5ct",
-    "redshift-gtk",
-    "xfce4-statusnotifier-plugin",
-    "xfce4-volumed",
-    "youtube-dl"
+    "aptdaemon",
+    "aptdaemon-data",
+    "gnome-calendar",
+    "gnome-online-accounts-gtk",
+    "isc-dhcp-client",
+    "isc-dhcp-common",
+    "policykit-1-gnome",
+    "python3-aptdaemon",
+    "python3-aptdaemon.gtk3widgets"
 ]
 
-PACKAGES_REMOVALS_CINNAMON = []
+PACKAGES_REMOVALS_CINNAMON = [
+    "baobab",
+    "cinnamon-screensaver",
+    "file-roller",
+    "gnome-power-manager",
+    "gnome-screenshot",
+    "gnome-system-monitor",
+    "gnome-terminal",
+    "nemo-fileroller",
+    "yelp"
+]
 
 PACKAGES_REMOVALS_MATE = []
 
