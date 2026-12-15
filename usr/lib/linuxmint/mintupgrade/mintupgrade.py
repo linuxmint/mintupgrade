@@ -6,19 +6,21 @@ import os
 import setproctitle
 import warnings
 
+setproctitle.setproctitle("mintupgrade")
+
 # Suppress GTK deprecation warnings
 warnings.filterwarnings("ignore")
 
 gi.require_version("Gtk", "3.0")
 gi.require_version('XApp', '1.0')
+from gi.repository import GLib
+GLib.set_prgname("mintupgrade")
 from gi.repository import Gtk, Gdk, Gio, XApp
 
 from common import *
 from constants import *
 from checks import *
 from apt_utils import *
-
-setproctitle.setproctitle("mintupgrade")
 
 # i18n
 APP = 'mintupgrade'
