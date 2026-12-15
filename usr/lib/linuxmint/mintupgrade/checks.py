@@ -1087,8 +1087,7 @@ class PostUpgradeCheck(Check):
             self.message = _("/etc/fstab was modified during the upgrade.")
             self.info.append(_("To ensure a successful boot, the upgrade tool restored your original /etc/fstab"))
             self.info.append(_("A copy of the modified file was saved as /etc/fstab.upgraded"))
-        else:
-            os.unlink(BACKUP_FSTAB)
+        os.unlink(BACKUP_FSTAB)
 
         # Sync new mintupdate automation flags with systemd timers
         Path("/var/lib/linuxmint").mkdir(parents=True, exist_ok=True)
