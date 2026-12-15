@@ -975,7 +975,7 @@ class PostUpgradeCheck(Check):
 
         # Install new packages
         print_output("Installing new packages")
-        additions = PACKAGES_ADDITIONS
+        additions = list(PACKAGES_ADDITIONS)
         if desktop == "CINNAMON":
             print_output("Installing new packages for Cinnamon as well")
             additions += PACKAGES_ADDITIONS_CINNAMON
