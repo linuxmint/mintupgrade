@@ -395,7 +395,7 @@ class APTRepoCheck(Check):
 
         # Check up-to-date-ness on Mint mirror
         problems = []
-        mint_timestamp = self.get_url_last_modified("http://packages.linuxmint.com/db/version")
+        reachable, mint_timestamp = self.query_url("http://packages.linuxmint.com/db/version")
         if mint_timestamp is None:
             problems.append(_("%s is unreachable") % "http://packages.linuxmint.com")
         else:
@@ -407,13 +407,13 @@ class APTRepoCheck(Check):
             for repo in self.mint_repos:
                 if "packages.linuxmint.com" in repo.uri:
                     continue
-                timestamp = self.get_url_last_modified("%s/db/version" % repo.uri)
+                reachable, timestamp = self.query_url("%s/db/version" % repo.uri)
                 if timestamp == None:
                     # Retry with standard repo layout (for repos which use the mint codenames)
                     for suite in repo.dist.split():
                         new_dist = suite.replace(ORIGIN_CODENAME, DESTINATION_CODENAME)
                         url = "%s/dists/%s/Release" % (repo.uri, new_dist)
-                        timestamp = self.get_url_last_modified(url)
+                        reachable, timestamp = self.query_url(url)
                         if timestamp == None:
                             break
                 if timestamp == None:
@@ -429,8 +429,8 @@ class APTRepoCheck(Check):
             for suite in repo.dist.split():
                 new_dist = suite.replace(ORIGIN_BASE_CODENAME, DESTINATION_BASE_CODENAME)
                 url = "%s/dists/%s/Release" % (repo.uri, new_dist)
-                timestamp = self.get_url_last_modified(url)
-                if timestamp == None:
+                reachable, timestamp = self.query_url(url)
+                if not reachable:
                     problems.append(_("%s does not support %s") % (repo.uri, new_dist))
 
         if len(problems) > 0:
@@ -444,7 +444,7 @@ class APTRepoCheck(Check):
             self.fix = self.run_mintsources
             return
 
-    def get_url_last_modified(self, url):
+    def query_url(self, url):
         try:
             if (url.startswith(APT_CACHER_NG_HTTPS)):
                 url = 'https://' + url[len(APT_CACHER_NG_HTTPS):]
@@ -458,13 +458,15 @@ class APTRepoCheck(Check):
             c.setopt(pycurl.OPT_FILETIME, 1)
             c.setopt(pycurl.USERAGENT, USER_AGENT)
             c.perform()
+            code = c.getinfo(pycurl.RESPONSE_CODE)
             filetime = c.getinfo(pycurl.INFO_FILETIME)
-            if filetime < 0:
-                return None
-            else:
-                return filetime
         except Exception as e:
-            return None
+            return (False, None)
+        if code >= 400:
+            return (False, None)
+        if filetime < 0:
+            return (True, None)
+        return (True, filetime)
 
     def disable_foreign_repos(self):
         for repo in self.foreign_repos:
