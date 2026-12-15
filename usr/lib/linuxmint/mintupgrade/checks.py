@@ -63,6 +63,23 @@ def print_error(string):
 def print_output(string, color=bcolors.MAGENTA):
     print(f"{color}{string}{bcolors.ENDC}", flush=True)
 
+def get_desktop():
+    desktop = os.getenv("XDG_CURRENT_DESKTOP")
+    if desktop == None:
+        return None
+    return desktop.upper().replace("X-", "")
+
+def get_removals():
+    removals = list(PACKAGES_REMOVALS)
+    desktop = get_desktop()
+    if desktop == "CINNAMON":
+        removals += PACKAGES_REMOVALS_CINNAMON
+    elif desktop == "MATE":
+        removals += PACKAGES_REMOVALS_MATE
+    elif desktop == "XFCE":
+        removals += PACKAGES_REMOVALS_XFCE
+    return removals
+
 class TableList():
     def __init__(self, columns):
         self.columns = columns
@@ -489,7 +506,9 @@ class APTForeignCheck(Check):
         super().__init__(_("Foreign packages"), _("Looking for foreign packages..."), callback)
 
     def do_run(self):
-        orphans, orphan_t64_names, self.foreigns = get_foreign_packages(find_orphans=False, find_downgradable_packages=True)
+        orphans, orphan_t64_names, foreigns = get_foreign_packages(find_orphans=False, find_downgradable_packages=True)
+        removals = get_removals()
+        self.foreigns = [foreign for foreign in foreigns if foreign[0].shortname not in removals]
         if len(self.foreigns) > 0:
             self.result = RESULT_ERROR
             self.message = _("The following packages need to be downgraded back to official versions:")
@@ -957,9 +976,7 @@ class PostUpgradeCheck(Check):
             self.message = _("mint-meta-codecs could not be installed.")
             return
 
-        desktop = None
-        if os.getenv("XDG_CURRENT_DESKTOP") != None:
-            desktop = os.getenv("XDG_CURRENT_DESKTOP").upper().replace("X-", "")
+        desktop = get_desktop()
 
         # Install new packages
         print_output("Installing new packages")
@@ -1011,17 +1028,7 @@ class PostUpgradeCheck(Check):
 
         # Remove packages
         print_output("Removing obsolete packages")
-        removals = list(PACKAGES_REMOVALS)
-        if desktop == "CINNAMON":
-            print_output("Removing obsolete packages for Cinnamon as well")
-            removals += PACKAGES_REMOVALS_CINNAMON
-        elif desktop == "MATE":
-            print_output("Removing obsolete packages for MATE as well")
-            removals += PACKAGES_REMOVALS_MATE
-        elif desktop == "XFCE":
-            print_output("Removing obsolete packages for Xfce as well")
-            removals += PACKAGES_REMOVALS_XFCE
-        for removal in removals:
+        for removal in get_removals():
             if is_known_by_dpkg(removal):
                 run_command('%s purge --yes %s' % (APT_GET, removal))
 
