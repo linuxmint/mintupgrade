@@ -617,16 +617,6 @@ class UpdateReposCheck(Check):
                 # Base repo
                 source.dist = source.dist.replace(ORIGIN_BASE_CODENAME, DESTINATION_BASE_CODENAME)
                 print_output(f"Switching {source.uri} to {source.dist}")
-                # In Debian Bookworm (LMDE 6), a new component called "non-free-firmware" is introduced.
-                if "main" in source.comps and \
-                   "contrib" in source.comps and \
-                   "non-free" in source.comps and \
-                   "non-free-firmware" not in source.comps:
-                   source.comps.append("non-free-firmware")
-                   print_output(f"Adding non-free-firmware component to {source.uri}")
-            if DESTINATION_BASE_CODENAME in source.dist and "partner" in source.comps:
-                print_output("Disabling partner repo (discontinued).")
-                source.set_enabled(False)
         self.sources.save()
 
         # Convert official souces to DEB822 format
@@ -1043,10 +1033,6 @@ class PostUpgradeCheck(Check):
         print_output("Running apt-get clean")
         run_command("%s clean" % APT_GET)
 
-        # Remove /etc/lsb-release (LMDE only, only /etc/os-release is present in Debian 12+)
-        if IS_LMDE and os.path.exists("/etc/lsb-release"):
-            run_command("rm -f /etc/lsb-release")
-
         # Run postinstall script
         if IS_LMDE:
             run_command("/usr/lib/linuxmint/mintupgrade/lmde.postinstall")
@@ -1094,14 +1080,7 @@ class PostUpgradeCheck(Check):
             self.info.append(_("A copy of the modified file was saved as /etc/fstab.upgraded"))
         os.unlink(BACKUP_FSTAB)
 
-        # Sync new mintupdate automation flags with systemd timers
         Path("/var/lib/linuxmint").mkdir(parents=True, exist_ok=True)
-
-        if os.path.exists("/etc/systemd/system/timers.target.wants/mintupdate-automation-upgrade.timer"):
-            Path("/var/lib/linuxmint/mintupdate-automatic-upgrades-enabled").touch()
-        if os.path.exists("/etc/systemd/system/timers.target.wants/mintupdate-automation-autoremove.timer"):
-            Path("/var/lib/linuxmint/mintupdate-automatic-removals-enabled").touch()
-
         Path(UPGRADE_DONE).touch()
 
 if __name__ == "__main__":
