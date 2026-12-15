@@ -1,11 +1,11 @@
 
-ORIGIN = "Linux Mint 21.3 'Virginia'"
-ORIGIN_CODENAME = "virginia"
-ORIGIN_BASE_CODENAME = "jammy"
+ORIGIN = "Linux Mint 22.3 'Zena'"
+ORIGIN_CODENAME = "zena"
+ORIGIN_BASE_CODENAME = "noble"
 
-DESTINATION = "Linux Mint 22 'Wilma'"
-DESTINATION_CODENAME = "wilma"
-DESTINATION_BASE_CODENAME = "noble"
+DESTINATION = "Linux Mint 27 'Adrien'"
+DESTINATION_CODENAME = "adrien"
+DESTINATION_BASE_CODENAME = "resolute"
 
 # Phase 1, Preparation (repositories still point to ORIGIN)
 # ----------------------------------------------------------
