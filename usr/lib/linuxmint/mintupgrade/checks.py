@@ -214,6 +214,8 @@ class PowerCheck(Check):
         super().__init__(_("Power source"), _("Checking the power source..."), callback)
 
     def do_run(self):
+        if subprocess.getoutput("hostnamectl chassis") in ["desktop", "server", "vm", "container"]:
+            return
         if "off-line" in subprocess.getoutput("acpi -a"):
             self.result = RESULT_ERROR
             self.message = _("Connect the computer to a power source before attempting to upgrade.")
