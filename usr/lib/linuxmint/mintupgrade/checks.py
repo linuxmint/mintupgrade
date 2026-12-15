@@ -171,6 +171,12 @@ class VersionCheck(Check):
                 self.message = _("Your version of Linux Mint is '%s'. Only %s can be upgraded to %s.") % (codename.capitalize(), ORIGIN, DESTINATION)
                 return
 
+            if codename == DESTINATION_CODENAME and os.path.exists(UPGRADE_DONE):
+                self.result = RESULT_ERROR
+                self.message = _("The upgrade was successful.")
+                self.allow_recheck = False
+                return
+
             # Check edition
             if edition.lower() not in SUPPORTED_EDITIONS:
                 self.result = RESULT_ERROR
@@ -1096,6 +1102,8 @@ class PostUpgradeCheck(Check):
             Path("/var/lib/linuxmint/mintupdate-automatic-upgrades-enabled").touch()
         if os.path.exists("/etc/systemd/system/timers.target.wants/mintupdate-automation-autoremove.timer"):
             Path("/var/lib/linuxmint/mintupdate-automatic-removals-enabled").touch()
+
+        Path(UPGRADE_DONE).touch()
 
 if __name__ == "__main__":
     test = APTRepoCheck()
