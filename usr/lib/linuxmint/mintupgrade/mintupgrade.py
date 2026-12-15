@@ -211,12 +211,12 @@ class MainWindow():
             self.builder.get_object("error_check_button").set_visible(check.allow_recheck)
             self.builder.get_object("error_ok_button").set_visible(False)
             if check.result == RESULT_ERROR:
-                self.builder.get_object("image_error").set_from_icon_name("dialog-error", Gtk.IconSize.DIALOG)
+                self.builder.get_object("image_error").set_from_icon_name("xsi-dialog-error-symbolic", Gtk.IconSize.DIALOG)
             elif check.result == RESULT_WARNING:
-                self.builder.get_object("image_error").set_from_icon_name("dialog-warning", Gtk.IconSize.DIALOG)
+                self.builder.get_object("image_error").set_from_icon_name("xsi-dialog-warning-symbolic", Gtk.IconSize.DIALOG)
             elif check.result == RESULT_INFO:
                 self.builder.get_object("error_ok_button").set_visible(True)
-                self.builder.get_object("image_error").set_from_icon_name("dialog-info", Gtk.IconSize.DIALOG)
+                self.builder.get_object("image_error").set_from_icon_name("xsi-dialog-information-symbolic", Gtk.IconSize.DIALOG)
                 if check in self.checks:
                     self.checks.remove(check)
 
