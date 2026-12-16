@@ -133,6 +133,7 @@ PACKAGES_REMOVALS = [
     "aptdaemon-data",
     "gnome-calendar",
     "gnome-online-accounts-gtk",
+    "grub-common",
     "isc-dhcp-client",
     "isc-dhcp-common",
     "policykit-1-gnome",
