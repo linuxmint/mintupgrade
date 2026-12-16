@@ -138,7 +138,8 @@ PACKAGES_REMOVALS = [
     "isc-dhcp-common",
     "policykit-1-gnome",
     "python3-aptdaemon",
-    "python3-aptdaemon.gtk3widgets"
+    "python3-aptdaemon.gtk3widgets",
+    "xserver-xorg-video-vmware"
 ]
 
 PACKAGES_REMOVALS_CINNAMON = [
