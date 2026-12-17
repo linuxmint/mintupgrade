@@ -1,3 +1,14 @@
+mintupgrade (2026.12.17) adrien; urgency=medium
+
+  [ Michael Webster ]
+  * Add xserver-xorg-video-vmware to PACKAGES_REMOVALS
+
+  [ Clement Lefebvre ]
+  * Filter problematic multi-arch 32-bit packages
+  * l10n: Update POT
+
+ -- Clement Lefebvre <root@linuxmint.com>  Thu, 17 Dec 2026 11:35:19 +0000
+
 mintupgrade (2026.12.16.1) adrien; urgency=medium
 
   * Purge grub-common
