@@ -161,6 +161,7 @@ class MainWindow():
         self.checks.append(info)
         self.checks.append(UpdateReposCheck(callback=self.process_check_result))
         self.checks.append(APTCacheCheck(self.window, callback=self.process_check_result))
+        self.checks.append(APTMultiarchCheck(callback=self.process_check_result))
         self.checks.append(SimulateUpgradeCheck(callback=self.process_check_result))
         self.checks.append(DownloadCheck(self.window, callback=self.process_check_result))
         info = ShowInfoCheck(_("Phase 3: Upgrade"), _("The packages will now be upgraded."), callback=self.process_check_result)

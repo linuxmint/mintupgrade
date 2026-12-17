@@ -535,6 +535,48 @@ class APTForeignCheck(Check):
                 pkgs.append("%s=%s" % (installed_pkg.name, official_pkg.version))
             run_command('%s install --allow-downgrades %s %s' % (APT_GET, APT_QUIET, " ".join(pkgs)))
 
+class APTMultiarchCheck(Check):
+
+    def __init__(self, callback=None):
+        super().__init__(_("Foreign packages"), _("Looking for foreign packages..."), callback)
+        # The following msgids will be used later on, when translated.
+        msgid = _("32-bit packages")
+        msgid = _("Looking for 32-bit packages...")
+
+    def do_run(self):
+        cache = apt.Cache()
+        native_arch = apt_pkg.get_architectures()[0]
+        blocking = []
+        for pkg in cache:
+            if not pkg.is_installed or pkg.architecture() == native_arch:
+                continue
+            if pkg.shortname not in cache:
+                continue
+            native_pkg = cache[pkg.shortname]
+            if not native_pkg.is_installed or pkg.candidate is None or native_pkg.candidate is None:
+                continue
+            if pkg.candidate.record.get("Multi-Arch") == "same" and pkg.candidate.version != native_pkg.candidate.version:
+                blocking.append(pkg.name)
+        if len(blocking) > 0:
+            self.removals = []
+            output = subprocess.getoutput("%s --simulate remove %s" % (APT_GET, " ".join(blocking)))
+            for line in output.split("\n"):
+                if line.startswith("Remv "):
+                    self.removals.append(line.split()[1])
+            if len(self.removals) == 0:
+                self.removals = blocking
+            self.result = RESULT_ERROR
+            self.message = _("The following operations need to be performed:")
+            table_list = TableList([_("Package"), _("Operation")])
+            for name in self.removals:
+                table_list.values.append([name, _("needs to be removed")])
+            self.info.append(table_list)
+            self.info.append(_("Otherwise these packages can create conflicts."))
+            self.fix = self.remove_packages
+
+    def remove_packages(self):
+        run_command("%s remove --yes %s" % (APT_GET, " ".join(self.removals)))
+
 # Check APT orphan packages
 class APTOrphanCheck(Check):
 
