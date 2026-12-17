@@ -7,6 +7,11 @@ DESTINATION = "LMDE 7 'Gigi'"
 DESTINATION_CODENAME = "gigi"
 DESTINATION_BASE_CODENAME = "trixie"
 
+# Signed-By keyrings for the official sources converted to the DEB822 format
+KEYRING_MINT = None
+KEYRING_BASE = None
+KEYRING_DBGSYM = None
+
 # Phase 1, Preparation (repositories still point to ORIGIN)
 # ----------------------------------------------------------
 # The CHECK_ lists are skipped if the repositories already point to DESTINATION

@@ -701,6 +701,14 @@ class UpdateReposCheck(Check):
                     continue
                 components = " ".join(source.comps)
                 stanza = f"Types: {source.type}\nURIs: {source.uri}\nSuites: {source.dist}\nComponents: {components}\n"
+                if name == "official-dbgsym-repositories":
+                    keyring = KEYRING_DBGSYM
+                elif source.dist == DESTINATION_CODENAME:
+                    keyring = KEYRING_MINT
+                else:
+                    keyring = KEYRING_BASE
+                if keyring is not None and not source.disabled and os.path.exists(keyring):
+                    stanza += f"Signed-By: {keyring}\n"
                 if source.disabled:
                     stanza += "Enabled: no\n"
                 stanzas.append(stanza)

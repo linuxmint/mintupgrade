@@ -7,6 +7,11 @@ DESTINATION = "Linux Mint 27 'Adrien'"
 DESTINATION_CODENAME = "adrien"
 DESTINATION_BASE_CODENAME = "resolute"
 
+# Signed-By keyrings for the official sources converted to the DEB822 format
+KEYRING_MINT = "/etc/apt/trusted.gpg.d/linuxmint-keyring.gpg"
+KEYRING_BASE = "/usr/share/keyrings/ubuntu-archive-keyring.gpg"
+KEYRING_DBGSYM = "/usr/share/keyrings/ubuntu-dbgsym-keyring.gpg"
+
 # Phase 1, Preparation (repositories still point to ORIGIN)
 # ----------------------------------------------------------
 # The CHECK_ lists are skipped if the repositories already point to DESTINATION
