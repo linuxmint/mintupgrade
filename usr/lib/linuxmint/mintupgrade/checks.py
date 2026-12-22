@@ -551,10 +551,27 @@ class APTForeignCheck(Check):
 
     def downgrade_foreign_packages(self):
         if len(self.foreigns) > 0:
-            pkgs = []
+            official_versions = {}
             for foreign in self.foreigns:
                 installed_pkg, version, official_pkg, archive = foreign
-                pkgs.append("%s=%s" % (installed_pkg.name, official_pkg.version))
+                official_versions[installed_pkg.name] = official_pkg
+            conflicting = []
+            for official_pkg in official_versions.values():
+                if official_pkg.package.name in conflicting:
+                    continue
+                for dependency in official_pkg.get_dependencies("Conflicts", "Breaks"):
+                    for target in dependency.target_versions:
+                        name = target.package.name
+                        if target.package.shortname == official_pkg.package.shortname:
+                            continue
+                        if name in official_versions and official_versions[name].version == target.version:
+                            conflicting.append(name)
+            pkgs = []
+            for name, official_pkg in official_versions.items():
+                if name in conflicting:
+                    print_output(f"Not downgrading {name}, it conflicts with other official versions and will be removed")
+                    continue
+                pkgs.append("%s=%s" % (name, official_pkg.version))
             run_command('%s install --allow-downgrades %s %s' % (APT_GET, APT_QUIET, " ".join(pkgs)))
 
 class APTMultiarchCheck(Check):
