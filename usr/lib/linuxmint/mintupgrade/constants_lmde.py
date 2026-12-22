@@ -80,13 +80,6 @@ PACKAGES_PRE_REMOVALS = [
     "redshift-gtk",
 ]
 
-# Then, upgrade these before all the other packages.
-PACKAGES_UPGRADED_FIRST = [
-    "systemd",
-    "mintupdate",
-    "aptkit",
-]
-
 # After the dist-upgrade, installed packages which are no longer in any
 # repository, and weren't orphans before the upgrade, are purged. Except,
 # packages in this list are kept. Kernels are always kept.

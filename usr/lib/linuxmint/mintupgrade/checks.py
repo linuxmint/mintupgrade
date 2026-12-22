@@ -994,12 +994,6 @@ class DistUpgradeCheck(Check):
         fallback_commands = []
         fallback_commands.append("dpkg --force-confold --configure -a")
         fallback_commands.append("%s install %s" % (APT_GET, APT_QUIET))
-        if len(PACKAGES_UPGRADED_FIRST) > 0:
-            if not self.try_command(5, '%s install --only-upgrade %s %s' % (APT_GET, APT_QUIET, " ".join(PACKAGES_UPGRADED_FIRST)), fallback_commands):
-                self.result = RESULT_ERROR
-                self.message = _("An issue was detected during the upgrade.")
-                self.info.append(self.get_status())
-                return
         if not self.try_command(5, '%s dist-upgrade %s' % (APT_GET, APT_QUIET), fallback_commands):
             self.result = RESULT_ERROR
             self.message = _("An issue was detected during the upgrade.")
