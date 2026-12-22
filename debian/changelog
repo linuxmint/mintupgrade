@@ -1,3 +1,9 @@
+mintupgrade (2026.12.22.1) adrien; urgency=medium
+
+  * Tell APT resolver our IMPORTANT_PACKAGES are important
+
+ -- Clement Lefebvre <root@linuxmint.com>  Tue, 22 Dec 2026 15:55:43 +0000
+
 mintupgrade (2026.12.22) adrien; urgency=medium
 
   * Don't upgrade systemd separately before the dist-upgrade
