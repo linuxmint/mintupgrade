@@ -1145,6 +1145,10 @@ class PostUpgradeCheck(Check):
         print_output("Running update-initramfs -u")
         run_command("update-initramfs -u")
 
+        if os.path.exists("/usr/sbin/update-grub"):
+            print_output("Running update-grub")
+            run_command("update-grub")
+
         # Adjust Grub title
         if os.path.exists("/usr/share/ubuntu-system-adjustments/systemd/adjust-grub-title"):
             os.system("/usr/share/ubuntu-system-adjustments/systemd/adjust-grub-title")
