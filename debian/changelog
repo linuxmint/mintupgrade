@@ -1,3 +1,13 @@
+mintupgrade (2026.12.22) adrien; urgency=medium
+
+  * Don't upgrade systemd separately before the dist-upgrade
+  * Don't let the orphan cleanup remove other packages or PostgreSQL data
+  * Fix signed-by PPAs not being switch to new codename
+  * Don't restore an fstab backup left by a previous upgrade attempt
+  * Regenerate the grub menu at the end of the upgrade
+
+ -- Clement Lefebvre <root@linuxmint.com>  Tue, 22 Dec 2026 13:06:47 +0000
+
 mintupgrade (2026.12.17.1) adrien; urgency=medium
 
   * DEB822: Add missing signed-by.
