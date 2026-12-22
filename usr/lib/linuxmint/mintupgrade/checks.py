@@ -678,6 +678,11 @@ class UpdateReposCheck(Check):
     def do_run(self):
         Path("/var/lib/linuxmint").mkdir(parents=True, exist_ok=True)
         Path(UPGRADE_STARTED).touch()
+        if not apt_points_to_destination():
+            for backup in [BACKUP_FSTAB, BACKUP_LOCALEDEF]:
+                if os.path.exists(backup):
+                    print_output(f"Removing {backup}, left by a previous upgrade attempt")
+                    os.unlink(backup)
         apt_pkg.init_config()
         self.sources = aptsources.sourceslist.SourcesList(withMatcher=False, deb822=True)
         for source in self.sources:
