@@ -82,6 +82,28 @@ def get_removals():
         removals += PACKAGES_REMOVALS_XFCE
     return removals
 
+def upgrade_cache(cache):
+    cache.upgrade(True)
+    kept = []
+    for pkg in cache.get_changes():
+        if pkg.marked_delete and pkg.name in IMPORTANT_PACKAGES:
+            kept.append(pkg.name)
+    if len(kept) > 0:
+        cache.clear()
+        resolver = apt_pkg.ProblemResolver(cache._depcache)
+        for name in kept:
+            resolver.protect(cache[name]._pkg)
+            cache._depcache.mark_install(cache[name]._pkg, False)
+        for name in kept:
+            cache._depcache.mark_install(cache[name]._pkg, True)
+        try:
+            cache.upgrade(True)
+        except SystemError:
+            cache.clear()
+            cache.upgrade(True)
+            return []
+    return kept
+
 class TableList():
     def __init__(self, columns):
         self.columns = columns
@@ -754,7 +776,7 @@ class SimulateUpgradeCheck(Check):
 
         cache = apt.Cache()
         try:
-            cache.upgrade(True)
+            upgrade_cache(cache)
         except SystemError:
             self.result = RESULT_ERROR
             self.info.append(_("The simulation was not successful."))
@@ -1015,7 +1037,11 @@ class DistUpgradeCheck(Check):
         fallback_commands = []
         fallback_commands.append("dpkg --force-confold --configure -a")
         fallback_commands.append("%s install %s" % (APT_GET, APT_QUIET))
-        if not self.try_command(5, '%s dist-upgrade %s' % (APT_GET, APT_QUIET), fallback_commands):
+        try:
+            kept = upgrade_cache(apt.Cache())
+        except SystemError:
+            kept = []
+        if not self.try_command(5, '%s dist-upgrade %s %s' % (APT_GET, APT_QUIET, " ".join(kept)), fallback_commands):
             self.result = RESULT_ERROR
             self.message = _("An issue was detected during the upgrade.")
             self.info.append(self.get_status())
