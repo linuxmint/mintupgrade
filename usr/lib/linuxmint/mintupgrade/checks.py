@@ -681,12 +681,10 @@ class UpdateReposCheck(Check):
         apt_pkg.init_config()
         self.sources = aptsources.sourceslist.SourcesList(withMatcher=False, deb822=True)
         for source in self.sources:
-            if source.disabled:
-                # commented out repos
-                continue
             if not source.uri:
                 # repos file entries themselves
                 continue
+            old_dist = source.dist
             if DESTINATION_CODENAME in source.dist or DESTINATION_BASE_CODENAME in source.dist:
                 # already points to target
                 print_output("%s already points to %s" % (source.uri, source.dist))
@@ -698,6 +696,12 @@ class UpdateReposCheck(Check):
                 # Base repo
                 source.dist = source.dist.replace(ORIGIN_BASE_CODENAME, DESTINATION_BASE_CODENAME)
                 print_output(f"Switching {source.uri} to {source.dist}")
+            if source.dist != old_dist and isinstance(source, aptsources.sourceslist.SourceEntry) and source.invalid:
+                # python-apt flags lines with options it doesn't support (signed-by...) as invalid,
+                # and saves them unmodified, ignoring the new dist. So we replace the suite in the line
+                # ourselves, after the URI, so the keyring path (often named after the codename) isn't touched.
+                position = source.line.find(source.uri) + len(source.uri)
+                source.line = source.line[:position] + source.line[position:].replace(old_dist, source.dist, 1)
         self.sources.save()
 
         # Convert official souces to DEB822 format
