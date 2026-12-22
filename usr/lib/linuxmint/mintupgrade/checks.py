@@ -640,6 +640,9 @@ class APTRemoveOrphansCheck(Check):
                 if pkg.name in self.pre_upgrade_orphans:
                     print(f"Orphan {pkg.name} was already an orphan pre-upgrade, skipping it.")
                     continue
+                if pkg.name.startswith("postgresql-") and os.path.exists("/var/lib/postgresql/%s" % pkg.name[len("postgresql-"):]):
+                    print(f"Orphan {pkg.name} still has PostgreSQL data, skipping it.")
+                    continue
                 print(f"New orphan detected: {pkg.name}")
                 orphan_pkgs.append(pkg.name)
 
@@ -647,8 +650,17 @@ class APTRemoveOrphansCheck(Check):
             # Remove newly orphaned packages
             print_output("Removing newly orphaned packages")
             for removal in orphan_pkgs:
-                if is_known_by_dpkg(removal):
-                    run_command('%s purge --yes %s' % (APT_GET, removal))
+                if not is_known_by_dpkg(removal):
+                    continue
+                output = subprocess.getoutput("LANGUAGE=C LANG=C %s --simulate purge %s" % (APT_GET, removal))
+                others = []
+                for line in output.split("\n"):
+                    if line.startswith("Purg ") and line.split()[1] not in orphan_pkgs:
+                        others.append(line.split()[1])
+                if len(others) > 0:
+                    print(f"Keeping {removal}, removing it would also remove: {' '.join(others)}")
+                    continue
+                run_command('%s purge --yes %s' % (APT_GET, removal))
 
         if len(orphan_t64_names) > 0:
             # Upgrade t64 orphans to t64 versions
