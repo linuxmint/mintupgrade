@@ -166,11 +166,17 @@ class MainWindow():
 
     def on_console_expanded(self, expander, param):
         expanded = expander.get_expanded()
-        # Only take up extra space when the output is visible
+        # Show the output in place of the main content
+        self.builder.get_object("upgrade_stack").set_visible(not expanded)
         expander.set_vexpand(expanded)
         if expanded:
             self.console_follow = True
             self.on_console_resized(self.console_view.get_vadjustment())
+
+    # Show a page which needs the user's attention, collapse the console output covering it
+    def show_result_page(self, name):
+        self.console_expander.set_expanded(False)
+        self.builder.get_object("upgrade_stack").set_visible_child_name(name)
 
     def check_again(self, button):
         if self.last_check != None:
@@ -235,7 +241,7 @@ class MainWindow():
             check.run()
         else:
             print("Upgrade successful! You can now reboot your computer.")
-            self.builder.get_object("upgrade_stack").set_visible_child_name("page_ready")
+            self.show_result_page("page_ready")
 
     @idle_function
     def process_check_result(self, check):
@@ -246,10 +252,10 @@ class MainWindow():
                 self.checks.remove(check)
             self.run_next_check()
         elif check.result == RESULT_EXCEPTION:
-            self.builder.get_object("upgrade_stack").set_visible_child_name("page_exception")
+            self.show_result_page("page_exception")
             self.builder.get_object("label_stacktrace").set_text(check.message)
         else:
-            self.builder.get_object("upgrade_stack").set_visible_child_name("page_error")
+            self.show_result_page("page_error")
             self.builder.get_object("label_error_title").set_text(check.title)
             self.builder.get_object("label_error_text").set_text(check.message)
             self.builder.get_object("error_check_button").set_visible(check.allow_recheck)
