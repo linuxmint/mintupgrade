@@ -176,7 +176,8 @@ class ShowInfoCheck(Check):
         print("=================")
         print("APT Repositories:")
         print("=================")
-        subprocess.call("inxi -r", shell=True)
+        # Without a terminal inxi prints IRC color codes, unless told otherwise
+        subprocess.call("inxi -r --tty -c 0", shell=True)
         print("=================")
 
 # Check that the OS release/version is upgradable
@@ -988,7 +989,7 @@ class InhibitCheck(Check):
         super().__init__(_("Session inhibition"), _("Inhibiting session..."), callback)
 
     def do_run(self):
-        cmd = ["mintupgrade-inhibit-power", os.getenv("SUDO_UID")]
+        cmd = ["mintupgrade-inhibit-power", os.getenv("SUDO_UID") or os.getenv("PKEXEC_UID")]
         subprocess.Popen(cmd)
 
 class PreUpgradeCheck(Check):

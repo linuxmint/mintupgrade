@@ -544,6 +544,10 @@ msgid "Reboot the computer for all the changes to take effect."
 msgstr ""
 
 #: usr/share/linuxmint/mintupgrade/mintupgrade.ui.h:11
+msgid "Console output"
+msgstr ""
+
+#: usr/share/linuxmint/mintupgrade/mintupgrade.ui.h:11
 msgid "Recent Timeshift snapshot"
 msgstr ""
 

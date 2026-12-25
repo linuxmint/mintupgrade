@@ -588,6 +588,10 @@ msgid "Reboot the computer for all the changes to take effect."
 msgstr "Bitte den Rechner neu starten, damit alle Änderungen wirksam werden."
 
 #: usr/share/linuxmint/mintupgrade/mintupgrade.ui.h:11
+msgid "Console output"
+msgstr "Konsolenausgabe"
+
+#: usr/share/linuxmint/mintupgrade/mintupgrade.ui.h:11
 msgid "Recent Timeshift snapshot"
 msgstr "Neuester Timeshift-Schnappschuss"
 

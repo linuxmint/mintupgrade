@@ -3,6 +3,7 @@ import gettext
 import gi
 import locale
 import os
+import re
 import setproctitle
 import warnings
 
@@ -30,6 +31,12 @@ gettext.bindtextdomain(APP, LOCALE_DIR)
 gettext.textdomain(APP)
 _ = gettext.gettext
 
+
+# Convert terminal output to plain text
+def clean_output(text):
+    text = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]", "", text) # colors and cursor movements
+    text = re.sub(r"\r+\n", "\n", text)
+    return re.sub(r"[^\n]*\r", "", text) # only keep the last state of progress lines
 
 class MyApplication(Gtk.Application):
 
@@ -77,6 +84,20 @@ class MainWindow():
 
         self.builder.get_object("label_welcome").set_text(_("Upgrade to %s") % DESTINATION)
 
+        # Console output
+        self.console_expander = self.builder.get_object("console_expander")
+        self.console_view = self.builder.get_object("console_view")
+        self.console_follow = True # scroll to the end when there is new output
+        logfile = os.getenv("MINTUPGRADE_LOG")
+        if logfile is not None:
+            self.console_log = open(logfile, encoding="utf-8", errors="replace", newline="")
+            self.console_expander.connect("notify::expanded", self.on_console_expanded)
+            adjustment = self.console_view.get_vadjustment()
+            adjustment.connect("changed", self.on_console_resized)
+            adjustment.connect("value-changed", self.on_console_scrolled)
+            self.console_expander.show()
+            GLib.timeout_add(250, self.update_console)
+
         # Widget signals
         self.window.connect("key-press-event",self.on_key_press_event)
 
@@ -119,11 +140,43 @@ class MainWindow():
 
         self.builder.get_object("button_lets_go").connect("clicked", self.letsgo)
 
+        self.checks = []
+        self.upgrade_started = False # whether packages are being changed
         self.last_check = None # the last check which finished
         self.builder.get_object("error_check_button").connect("clicked", self.check_again)
         self.builder.get_object("error_fix_button").connect("clicked", self.fix_check)
         self.builder.get_object("error_ok_button").connect("clicked", self.check_ok)
         self.builder.get_object("upgrade_stack").set_visible_child_name("page_welcome")
+
+    # Append what was added to the log file since the last call
+    def update_console(self):
+        text = clean_output(self.console_log.read())
+        if text != "":
+            buf = self.console_view.get_buffer()
+            buf.insert(buf.get_end_iter(), text)
+        return True
+
+    def on_console_resized(self, adjustment):
+        if self.console_follow:
+            adjustment.set_value(adjustment.get_upper() - adjustment.get_page_size())
+
+    # Stop following the output when the user scrolls up, resume at the end
+    def on_console_scrolled(self, adjustment):
+        self.console_follow = adjustment.get_value() + adjustment.get_page_size() >= adjustment.get_upper() - 20
+
+    def on_console_expanded(self, expander, param):
+        expanded = expander.get_expanded()
+        # Show the output in place of the main content
+        self.builder.get_object("upgrade_stack").set_visible(not expanded)
+        expander.set_vexpand(expanded)
+        if expanded:
+            self.console_follow = True
+            self.on_console_resized(self.console_view.get_vadjustment())
+
+    # Show a page which needs the user's attention, collapse the console output covering it
+    def show_result_page(self, name):
+        self.console_expander.set_expanded(False)
+        self.builder.get_object("upgrade_stack").set_visible_child_name(name)
 
     def check_again(self, button):
         if self.last_check != None:
@@ -180,13 +233,15 @@ class MainWindow():
     def run_next_check(self):
         if len(self.checks) > 0:
             check = self.checks[0]
+            if isinstance(check, PreUpgradeCheck):
+                self.upgrade_started = True
             self.builder.get_object("upgrade_stack").set_visible_child_name("page_spinner")
             self.builder.get_object("label_check_title").set_text(check.title)
             self.builder.get_object("label_check_description").set_text(check.description)
             check.run()
         else:
-            print("Upgrade successful! You can now close this terminal and reboot your computer.")
-            self.builder.get_object("upgrade_stack").set_visible_child_name("page_ready")
+            print("Upgrade successful! You can now reboot your computer.")
+            self.show_result_page("page_ready")
 
     @idle_function
     def process_check_result(self, check):
@@ -197,10 +252,10 @@ class MainWindow():
                 self.checks.remove(check)
             self.run_next_check()
         elif check.result == RESULT_EXCEPTION:
-            self.builder.get_object("upgrade_stack").set_visible_child_name("page_exception")
+            self.show_result_page("page_exception")
             self.builder.get_object("label_stacktrace").set_text(check.message)
         else:
-            self.builder.get_object("upgrade_stack").set_visible_child_name("page_error")
+            self.show_result_page("page_error")
             self.builder.get_object("label_error_title").set_text(check.title)
             self.builder.get_object("label_error_text").set_text(check.message)
             self.builder.get_object("error_check_button").set_visible(check.allow_recheck)
@@ -306,10 +361,25 @@ class MainWindow():
         dlg.show()
 
     def on_window_close(self, widget, event):
-        self.cleanup_and_exit()
+        if self.confirm_exit():
+            self.cleanup_and_exit()
+        return True # don't let GTK destroy the window
 
     def on_menu_quit(self, widget):
-        self.cleanup_and_exit()
+        if self.confirm_exit():
+            self.cleanup_and_exit()
+
+    # Ask for confirmation if the upgrade was started but isn't finished
+    def confirm_exit(self):
+        if not self.upgrade_started or len(self.checks) == 0:
+            return True
+        dialog = Gtk.MessageDialog(transient_for=self.window, modal=True, message_type=Gtk.MessageType.WARNING,
+            buttons=Gtk.ButtonsType.YES_NO, text=_("The upgrade is not finished. Do you really want to quit?"))
+        dialog.format_secondary_text(_("The remaining steps will not be performed and your system might not work properly."))
+        dialog.set_default_response(Gtk.ResponseType.NO)
+        response = dialog.run()
+        dialog.destroy()
+        return response == Gtk.ResponseType.YES
 
     def cleanup_and_exit(self):
         os.system("killall mintupgrade-inhibit-power")
