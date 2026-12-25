@@ -77,6 +77,15 @@ class MainWindow():
 
         self.builder.get_object("label_welcome").set_text(_("Upgrade to %s") % DESTINATION)
 
+        # Phase status bar
+        self.phases = [_("Phase 1: Preparation"), _("Phase 2: Simulation and download"), _("Phase 3: Upgrade")]
+        self.phase_labels = []
+        for title in self.phases:
+            label = Gtk.Label(label=title, visible=True, wrap=True, justify=Gtk.Justification.CENTER)
+            label.get_style_context().add_class("phase")
+            self.builder.get_object("phase_bar").pack_start(label, True, True, 0)
+            self.phase_labels.append(label)
+
         # Widget signals
         self.window.connect("key-press-event",self.on_key_press_event)
 
@@ -125,6 +134,20 @@ class MainWindow():
         self.builder.get_object("error_ok_button").connect("clicked", self.check_ok)
         self.builder.get_object("upgrade_stack").set_visible_child_name("page_welcome")
 
+    # Highlight the current phase (starting at 1) and mark the previous ones as done
+    def set_phase(self, current, description=""):
+        for phase, label in enumerate(self.phase_labels, start=1):
+            context = label.get_style_context()
+            context.remove_class("phase-done")
+            context.remove_class("phase-current")
+            if phase < current:
+                context.add_class("phase-done")
+            elif phase == current:
+                context.add_class("phase-current")
+        label_description = self.builder.get_object("label_phase_description")
+        label_description.set_text(description)
+        label_description.set_visible(description != "")
+
     def check_again(self, button):
         if self.last_check != None:
             self.builder.get_object("upgrade_stack").set_visible_child_name("page_spinner")
@@ -145,8 +168,7 @@ class MainWindow():
         skip = apt_points_to_destination()
         if skip:
             print("Note: The APT repositories point towards the destination.")
-        info = ShowInfoCheck(_("Phase 1: Preparation"), _("A series of tests will now be performed to prepare the computer for the upgrade."), callback=self.process_check_result)
-        self.checks.append(info)
+        self.checks.append(PhaseCheck(1, self.phases[0], _("A series of tests will now be performed to prepare the computer for the upgrade."), callback=self.process_check_result))
         self.checks.append(VersionCheck(callback=self.process_check_result))
         self.checks.append(PowerCheck(callback=self.process_check_result))
         if not skip:
@@ -157,15 +179,13 @@ class MainWindow():
         if not skip:
             self.checks.append(APTForeignCheck(callback=self.process_check_result))
             self.checks.append(APTOrphanCheck(pre_upgrade_orphans, self.process_check_result))
-        info = ShowInfoCheck(_("Phase 2: Simulation and download"), "%s\n%s" % (_("Your package repositories will now point towards the new release."), _("A few more tests will be run and package updates will be downloaded.")), callback=self.process_check_result)
-        self.checks.append(info)
+        self.checks.append(PhaseCheck(2, self.phases[1], "%s\n%s" % (_("Your package repositories will now point towards the new release."), _("A few more tests will be run and package updates will be downloaded.")), callback=self.process_check_result))
         self.checks.append(UpdateReposCheck(callback=self.process_check_result))
         self.checks.append(APTCacheCheck(self.window, callback=self.process_check_result))
         self.checks.append(APTMultiarchCheck(callback=self.process_check_result))
         self.checks.append(SimulateUpgradeCheck(callback=self.process_check_result))
         self.checks.append(DownloadCheck(self.window, callback=self.process_check_result))
-        info = ShowInfoCheck(_("Phase 3: Upgrade"), _("The packages will now be upgraded."), callback=self.process_check_result)
-        self.checks.append(info)
+        self.checks.append(PhaseCheck(3, self.phases[2], _("The packages will now be upgraded."), callback=self.process_check_result))
         self.checks.append(InhibitCheck(callback=self.process_check_result))
         self.checks.append(PreUpgradeCheck(callback=self.process_check_result))
         self.checks.append(DistUpgradeCheck(callback=self.process_check_result))
@@ -180,11 +200,14 @@ class MainWindow():
     def run_next_check(self):
         if len(self.checks) > 0:
             check = self.checks[0]
+            if isinstance(check, PhaseCheck):
+                self.set_phase(check.phase, check.phase_description)
             self.builder.get_object("upgrade_stack").set_visible_child_name("page_spinner")
             self.builder.get_object("label_check_title").set_text(check.title)
             self.builder.get_object("label_check_description").set_text(check.description)
             check.run()
         else:
+            self.set_phase(len(self.phases) + 1) # all phases are done
             print("Upgrade successful! You can now close this terminal and reboot your computer.")
             self.builder.get_object("upgrade_stack").set_visible_child_name("page_ready")
 

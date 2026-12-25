@@ -162,17 +162,15 @@ class Check():
     def get_setting(self, key):
         return Gio.Settings(schema_id="com.linuxmint.mintupgrade").get_boolean(key)
 
-# Info just shows an info page
-class ShowInfoCheck(Check):
+# Marks the start of a phase and logs the APT repositories
+class PhaseCheck(Check):
 
-    def __init__(self, title, text, callback=None):
+    def __init__(self, phase, title, phase_description, callback=None):
         super().__init__(title, "", callback)
-        self.text = text
-        self.allow_recheck = False
+        self.phase = phase
+        self.phase_description = phase_description # shown during the whole phase
 
     def do_run(self):
-        self.result = RESULT_INFO
-        self.message = self.text
         print("=================")
         print("APT Repositories:")
         print("=================")
