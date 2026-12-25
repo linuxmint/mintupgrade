@@ -1,3 +1,17 @@
 * {
     font-family: Sans;
 }
+
+.phase {
+    padding: 6px;
+    border-bottom: 3px solid alpha(currentColor, 0.2);
+}
+
+.phase-done {
+    border-bottom-color: alpha(@theme_selected_bg_color, 0.5);
+}
+
+.phase-current {
+    font-weight: bold;
+    border-bottom-color: @theme_selected_bg_color;
+}
