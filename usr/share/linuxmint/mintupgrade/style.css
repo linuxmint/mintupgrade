@@ -1,3 +1,7 @@
 * {
     font-family: Sans;
 }
+
+.monospace, .monospace * {
+    font-family: Monospace;
+}
