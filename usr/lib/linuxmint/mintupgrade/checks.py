@@ -1149,9 +1149,14 @@ class PostUpgradeCheck(Check):
 
         # Remove packages
         print_output("Removing obsolete packages")
-        for removal in get_removals():
-            if is_known_by_dpkg(removal):
-                run_command('%s purge --yes %s' % (APT_GET, removal))
+        removals = [name for name in get_removals() if is_known_by_dpkg(name)]
+        if len(removals) > 0:
+            if not run_command('%s purge --yes %s' % (APT_GET, " ".join(removals))):
+                # Don't let one problematic package block the others
+                print_output("Removing obsolete packages one by one")
+                for removal in removals:
+                    if is_known_by_dpkg(removal):
+                        run_command('%s purge --yes %s' % (APT_GET, removal))
 
         # Autoremove packages
         print_output("Running autoremove to remove unused packages")
