@@ -1046,6 +1046,7 @@ class DistUpgradeCheck(Check):
             self.result = RESULT_ERROR
             self.message = _("An issue was detected during the upgrade.")
             self.info.append(self.get_status())
+            self.info.append(_("Please try running this upgrade in a separate terminal to see and answer questions from the package manager."))
             return
 
     def try_command(self, num_times, command, fallback_commands):
