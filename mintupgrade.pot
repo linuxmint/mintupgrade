@@ -88,12 +88,12 @@ msgstr ""
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:232
 msgid ""
-"If the upgrade isn't successful, a system snapshot will allow you to go back "
-"in time and revert all the changes."
+"A system snapshot will allow you to go back in time and revert all the changes."
+"After checking, no recent snapshot has been found."
 msgstr ""
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:240
-msgid "Press 'Fix' to perform a system snapshot."
+msgid "If you want to create one before the upgrade, press the 'Fix' button."
 msgstr ""
 
 #: usr/lib/linuxmint/mintupgrade/checks.py:249
