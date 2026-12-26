@@ -449,6 +449,10 @@ msgstr "Das System wird aktualisiert …"
 msgid "An issue was detected during the upgrade."
 msgstr "Während der Aktualisierung wurde ein Problem festgestellt."
 
+#: usr/lib/linuxmint/mintupgrade/checks.py:1047
+msgid "Please try running this upgrade in a separate terminal to see and answer questions from the package manager."
+msgstr "Bitte versuchen Sie, diese Aktualisierung in einem separaten Terminal auszuführen, um Fragen der Paketverwaltung zu sehen und zu beantworten."
+
 #: usr/lib/linuxmint/mintupgrade/checks.py:921
 #, python-format
 msgid "%d packages still need to be updated (%d kept, %d deleted)"
@@ -586,6 +590,10 @@ msgstr "Die Aktualisierung war erfolgreich."
 #: usr/share/linuxmint/mintupgrade/mintupgrade.ui.h:10
 msgid "Reboot the computer for all the changes to take effect."
 msgstr "Bitte den Rechner neu starten, damit alle Änderungen wirksam werden."
+
+#: usr/share/linuxmint/mintupgrade/mintupgrade.ui.h:11
+msgid "Console output"
+msgstr "Konsolenausgabe"
 
 #: usr/share/linuxmint/mintupgrade/mintupgrade.ui.h:11
 msgid "Recent Timeshift snapshot"

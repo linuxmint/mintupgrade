@@ -418,6 +418,10 @@ msgstr ""
 msgid "An issue was detected during the upgrade."
 msgstr ""
 
+#: usr/lib/linuxmint/mintupgrade/checks.py:1047
+msgid "Please try running this upgrade in a separate terminal to see and answer questions from the package manager."
+msgstr ""
+
 #: usr/lib/linuxmint/mintupgrade/checks.py:1016
 #, python-format
 msgid "%d packages still need to be updated (%d kept, %d deleted)"
@@ -541,6 +545,10 @@ msgstr ""
 
 #: usr/share/linuxmint/mintupgrade/mintupgrade.ui.h:10
 msgid "Reboot the computer for all the changes to take effect."
+msgstr ""
+
+#: usr/share/linuxmint/mintupgrade/mintupgrade.ui.h:11
+msgid "Console output"
 msgstr ""
 
 #: usr/share/linuxmint/mintupgrade/mintupgrade.ui.h:11

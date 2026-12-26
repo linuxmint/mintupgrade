@@ -22,6 +22,7 @@ Depends: gir1.2-xapp-1.0 (>= 1.4),
          crudini,
          debian-system-adjustments | ubuntu-system-adjustments,
          inxi,
+         pkexec,
          ${misc:Depends}
 Description: Upgrade Tool
  Upgrade your Operating System to a new version.

@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 
 import os
+import pwd
 import subprocess
 import sys
 import datetime
@@ -21,12 +22,45 @@ def strip_colors(data):
         data = data.replace(color, b"")
     return data
 
+# Print an error and also show it in a dialog, since there might not be a terminal
+def show_error(lines):
+    print("\n".join(lines), flush=True)
+    try:
+        import gi
+        gi.require_version("Gtk", "3.0")
+        from gi.repository import Gtk
+        if Gtk.init_check(None)[0]:
+            dialog = Gtk.MessageDialog(message_type=Gtk.MessageType.ERROR, buttons=Gtk.ButtonsType.CLOSE, text="\n".join(lines))
+            dialog.set_title("mintupgrade")
+            dialog.run()
+            dialog.destroy()
+    except Exception as e:
+        print(e)
+
 # Makes sure stderr and stdout stay in order
 os.environ["PYTHONUNBUFFERED"] = "1"
 
+DESKTOP_ARG = "--desktop="
+
 if os.getuid() != 0:
-    print("mintupgrade needs to be run as root.")
-    sys.exit(1)
+    # Ask for authentication and restart as root.
+    # pkexec resets the environment, so pass the desktop as an argument.
+    command = ["pkexec", "/usr/bin/mintupgrade", DESKTOP_ARG + os.getenv("XDG_CURRENT_DESKTOP", "")]
+    try:
+        os.execvp(command[0], command)
+    except OSError:
+        show_error(["mintupgrade needs to be run as root."])
+        sys.exit(1)
+
+if "PKEXEC_UID" in os.environ:
+    for arg in sys.argv[1:]:
+        if arg.startswith(DESKTOP_ARG) and arg != DESKTOP_ARG:
+            os.environ["XDG_CURRENT_DESKTOP"] = arg[len(DESKTOP_ARG):]
+    # pkexec moves to /root, write the log in the user's home directory instead
+    try:
+        os.chdir(pwd.getpwuid(int(os.environ["PKEXEC_UID"])).pw_dir)
+    except (KeyError, OSError) as e:
+        print(e)
 
 if not os.path.exists("/usr/share/doc/debian-system-adjustments/copyright"):
     cgroup2 = False
@@ -36,14 +70,17 @@ if not os.path.exists("/usr/share/doc/debian-system-adjustments/copyright"):
             if fields[1] == "/sys/fs/cgroup" and fields[2] == "cgroup2":
                 cgroup2 = True
     if not cgroup2:
-        print("This computer doesn't use the unified cgroup v2 hierarchy, which the new release requires.")
-        print("Remove 'systemd.unified_cgroup_hierarchy=0' from the kernel parameters, reboot and try again.")
+        show_error(["This computer doesn't use the unified cgroup v2 hierarchy, which the new release requires.",
+            "Remove 'systemd.unified_cgroup_hierarchy=0' from the kernel parameters, reboot and try again."])
         sys.exit(1)
 
 logfile = "mintupgrade-%s.log" % datetime.datetime.now().strftime("%Y-%m-%dT%H%M%S")
 
 os.system("touch %s" % logfile)
 os.chmod(logfile, 0o666)
+
+# The GUI follows the log file to show the output
+os.environ["MINTUPGRADE_LOG"] = os.path.abspath(logfile)
 
 with subprocess.Popen("/usr/lib/linuxmint/mintupgrade/mintupgrade.py", stderr=subprocess.STDOUT, stdout=subprocess.PIPE, bufsize=0) as sub:
     with open(logfile, mode="wb", buffering=0) as f:
@@ -54,8 +91,12 @@ with subprocess.Popen("/usr/lib/linuxmint/mintupgrade/mintupgrade.py", stderr=su
             if not b:
                 break
 
-            sys.stdout.buffer.write(b)
-            sys.stdout.buffer.flush()
+            try:
+                sys.stdout.buffer.write(b)
+                sys.stdout.buffer.flush()
+            except OSError:
+                # Nobody is listening, keep reading so the upgrade isn't interrupted
+                pass
 
             # Collect a line at a time so colors can be stripped reliably.
             # Look for a newline before writing.
