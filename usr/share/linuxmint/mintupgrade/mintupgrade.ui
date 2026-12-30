@@ -98,6 +98,9 @@
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
                                 <property name="margin-top">10</property>
+                                <style>
+                                  <class name="suggested-action"/>
+                                </style>
                               </object>
                               <packing>
                                 <property name="expand">False</property>
@@ -214,13 +217,11 @@
                               </packing>
                             </child>
                             <child>
-                              <object class="GtkButton" id="error_fix_button">
-                                <property name="label" translatable="yes">Fix</property>
+                              <object class="GtkButton" id="error_check_button">
+                                <property name="label" translatable="yes">Check again</property>
+                                <property name="visible">True</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
-                                <style>
-                                  <class name="destructive-action"/>
-                                </style>
                               </object>
                               <packing>
                                 <property name="expand">True</property>
@@ -229,11 +230,13 @@
                               </packing>
                             </child>
                             <child>
-                              <object class="GtkButton" id="error_check_button">
-                                <property name="label" translatable="yes">Check again</property>
-                                <property name="visible">True</property>
+                              <object class="GtkButton" id="error_fix_button">
+                                <property name="label" translatable="yes">Fix</property>
                                 <property name="can-focus">True</property>
                                 <property name="receives-default">True</property>
+                                <style>
+                                  <class name="suggested-action"/>
+                                </style>
                               </object>
                               <packing>
                                 <property name="expand">True</property>
